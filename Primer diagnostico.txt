@@ -1,0 +1,153 @@
+Diagnosticando: data\raw\comparativo_gastos_2022_2026.csv
+chunck_size = 200,000 filas
+
+chunk    5 | filas acumuladas: 1,000,000
+chunk   10 | filas acumuladas: 2,000,000
+chunk   15 | filas acumuladas: 3,000,000
+chunk   20 | filas acumuladas: 4,000,000
+chunk   25 | filas acumuladas: 5,000,000
+chunk   30 | filas acumuladas: 6,000,000
+chunk   35 | filas acumuladas: 7,000,000
+chunk   40 | filas acumuladas: 8,000,000
+
+============================================================
+TOTAL FILAS: 8,652,461
+TOTAL COLUMNAS: 88
+============================================================
+
+ KEY_VALUE duplicado intra-chunk: 4,705
+
+ No hay valores nulos en ninguna columna.
+
+ Suma por columna de montos (años con datos reales se ven aquí):
+CERTIFICADO_2022           2.255232e+11
+CERTIFICADO_2023           2.357449e+11
+CERTIFICADO_2024           2.511954e+11
+CERTIFICADO_2025           2.630788e+11
+CERTIFICADO_2026           2.630788e+11
+COMPROMETIDO_2022          2.124902e+11
+COMPROMETIDO_2023          2.258007e+11
+COMPROMETIDO_2024          2.415890e+11
+COMPROMETIDO_2025          2.569675e+11
+COMPROMETIDO_2026          2.569675e+11
+COMPROMETIDO_ANUAL_2022    2.158809e+11
+COMPROMETIDO_ANUAL_2023    2.285191e+11
+COMPROMETIDO_ANUAL_2024    2.440318e+11
+COMPROMETIDO_ANUAL_2025    2.587711e+11
+COMPROMETIDO_ANUAL_2026    2.587711e+11
+DEVENGADO_2022             2.093273e+11
+DEVENGADO_2023             2.229787e+11
+DEVENGADO_2024             2.388931e+11
+DEVENGADO_2025             2.536753e+11
+DEVENGADO_2026             2.536753e+11
+GIRADO_2022                2.086741e+11
+GIRADO_2023                2.225333e+11
+GIRADO_2024                2.384597e+11
+GIRADO_2025                2.533188e+11
+GIRADO_2026                2.533188e+11
+PIA_2022                   1.970023e+11
+PIA_2023                   2.147903e+11
+PIA_2024                   2.408062e+11
+PIA_2025                   2.518010e+11
+PIA_2026                   2.518010e+11
+PIM_2022                   2.380702e+11
+PIM_2023                   2.499474e+11
+PIM_2024                   2.620580e+11
+PIM_2025                   2.724509e+11
+PIM_2026                   2.724509e+11
+
+ Valores únicos en categóricas clave:
+  NIVEL_GOBIERNO_NOMBRE: 3 únicos → ['GOBIERNO NACIONAL', 'GOBIERNOS LOCALES', 'GOBIERNOS REGIONALES']
+  TIPO_TRANSACCION: 1 únicos → [np.int64(2)]
+  CATEGORIA_GASTO_NOMBRE: 3 únicos → ['GASTO CORRIENTE', 'GASTO DE CAPITAL', 'SERVICIO DE LA DEUDA']
+  TIPO_RECURSO_NOMBRE: 180 únicos → ['BID', 'BIRF', 'BONOS SOBERANOS', 'BONOS SOBERANOS DEUDA EXTERNA', 'CAF', 'CANON', 'CANON FORESTAL', 'CANON GASIFERO']...
+
+ Tipos de datos (primer chunk):
+KEY_VALUE                            str
+NIVEL_GOBIERNO                       str
+NIVEL_GOBIERNO_NOMBRE                str
+SECTOR                               str
+SECTOR_NOMBRE                        str
+PLIEGO                               str
+PLIEGO_NOMBRE                        str
+EJECUTORA                          int64
+EJECUTORA_NOMBRE                     str
+SEC_EJEC                           int64
+DEPARTAMENTO_EJECUTORA             int64
+DEPARTAMENTO_EJECUTORA_NOMBRE        str
+PROVINCIA_EJECUTORA                int64
+PROVINCIA_EJECUTORA_NOMBRE           str
+DISTRITO_EJECUTORA                 int64
+DISTRITO_EJECUTORA_NOMBRE            str
+PROGRAMA_PPTO                      int64
+PROGRAMA_PPTO_NOMBRE                 str
+TIPO_ACT_PROY                      int64
+TIPO_ACT_PROY_NOMBRE                 str
+PRODUCTO_PROYECTO                  int64
+PRODUCTO_PROYECTO_NOMBRE             str
+ACTIVIDAD_ACCION_OBRA              int64
+ACTIVIDAD_ACCION_OBRA_NOMBRE         str
+FUNCION                            int64
+FUNCION_NOMBRE                       str
+DIVISION_FUNCIONAL                 int64
+DIVISION_FUNCIONAL_NOMBRE            str
+GRUPO_FUNCIONAL                    int64
+GRUPO_FUNCIONAL_NOMBRE               str
+META                               int64
+META_NOMBRE                          str
+DEPARTAMENTO_META                  int64
+DEPARTAMENTO_META_NOMBRE             str
+FUENTE_FINANCIAMIENTO              int64
+FUENTE_FINANCIAMIENTO_NOMBRE         str
+RUBRO                              int64
+RUBRO_NOMBRE                         str
+TIPO_RECURSO                         str
+TIPO_RECURSO_NOMBRE                  str
+CATEGORIA_GASTO                    int64
+CATEGORIA_GASTO_NOMBRE               str
+TIPO_TRANSACCION                   int64
+GENERICA                           int64
+GENERICA_NOMBRE                      str
+SUBGENERICA                        int64
+SUBGENERICA_NOMBRE                   str
+SUBGENERICA_DET                    int64
+SUBGENERICA_DET_NOMBRE               str
+ESPECIFICA                         int64
+ESPECIFICA_NOMBRE                    str
+ESPECIFICA_DET                     int64
+ESPECIFICA_DET_NOMBRE                str
+PIA_2022                           int64
+PIM_2022                           int64
+CERTIFICADO_2022                 float64
+COMPROMETIDO_ANUAL_2022          float64
+COMPROMETIDO_2022                float64
+DEVENGADO_2022                   float64
+GIRADO_2022                      float64
+PIA_2023                           int64
+PIM_2023                           int64
+CERTIFICADO_2023                 float64
+COMPROMETIDO_ANUAL_2023          float64
+COMPROMETIDO_2023                float64
+DEVENGADO_2023                   float64
+GIRADO_2023                      float64
+PIA_2024                           int64
+PIM_2024                           int64
+CERTIFICADO_2024                 float64
+COMPROMETIDO_ANUAL_2024          float64
+COMPROMETIDO_2024                float64
+DEVENGADO_2024                   float64
+GIRADO_2024                      float64
+PIA_2025                           int64
+PIM_2025                           int64
+CERTIFICADO_2025                 float64
+COMPROMETIDO_ANUAL_2025          float64
+COMPROMETIDO_2025                float64
+DEVENGADO_2025                   float64
+GIRADO_2025                      float64
+PIA_2026                           int64
+PIM_2026                           int64
+CERTIFICADO_2026                 float64
+COMPROMETIDO_ANUAL_2026          float64
+COMPROMETIDO_2026                float64
+DEVENGADO_2026                   float64
+GIRADO_2026                      float64

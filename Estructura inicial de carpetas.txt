@@ -1,0 +1,21 @@
+analisis-presupuestario/
+│
+├── data/
+│   ├── raw/
+│   │   └── comparativo_gastos.csv
+│   │
+│   └── processed/
+│       ├── gastos_limpios.csv
+│       └── resumen_presupuestario.csv
+│
+├── reports/
+│   └── dashboard.pbix
+│
+├── src/
+│   ├── cargar_datos.py
+│   ├── limpiar_datos.py
+│   ├── analizar_datos.py
+│   └── main.py
+│
+├── requirements.txt
+└── README.md
