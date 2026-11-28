@@ -1,27 +1,28 @@
-from pathlib import Path
+"""Herramienta rápida: muestra las primeras filas del CSV original."""
 import pandas as pd
 
-#Ruta del archivo original
-RUTA_DATASET = Path("data/raw/comparativo_gastos_2022_2026.csv")
+from config import RUTA_ORIGINAL
 
-# Leer únicamente las primeras 10 filas
-df = pd.read_csv(
-    RUTA_DATASET,
-    nrows=5,
-    encoding="utf-8"
-)
 
-print("\n----COLUMNAS----")
-print(df.columns.tolist())
+def inspeccionar(ruta=RUTA_ORIGINAL, filas=5):
+    """Lee solo unas pocas filas para ver columnas, tipos y ejemplos."""
+    df = pd.read_csv(ruta, nrows=filas, encoding="utf-8")
 
-print("\n----PRIMEROS REGISTROS----")
-print(df.head().to_string())
+    print("\n---- COLUMNAS ----")
+    print(df.columns.tolist())
 
-print("\n----TIPOS DE DATOS----")
-print(df.dtypes.to_string())
+    print("\n---- PRIMEROS REGISTROS ----")
+    print(df.head().to_string())
 
-print("\n----PRIMEROS REGISTROS----")
-print(df.isnull().sum().to_string())
+    print("\n---- TIPOS DE DATOS ----")
+    print(df.dtypes.to_string())
 
-print("\n----DIMENSIONES DE LA MUESTRA----")
-print(df.shape)
+    print("\n---- NULOS EN LA MUESTRA ----")
+    print(df.isnull().sum().to_string())
+
+    print("\n---- DIMENSIONES DE LA MUESTRA ----")
+    print(df.shape)
+
+
+if __name__ == "__main__":
+    inspeccionar()

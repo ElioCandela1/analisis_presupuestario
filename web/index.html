@@ -27,18 +27,22 @@
     <div class="kpi">
       <div class="label">Presupuesto (PIM)</div>
       <div class="value" id="kpi-pim">—</div>
+      <div class="hint" id="hint-pim"></div>
     </div>
     <div class="kpi" style="border-left-color:#10b981">
       <div class="label">Devengado</div>
       <div class="value" id="kpi-dev">—</div>
+      <div class="hint" id="hint-dev"></div>
     </div>
     <div class="kpi" style="border-left-color:#f59e0b">
       <div class="label">Girado</div>
       <div class="value" id="kpi-gir">—</div>
+      <div class="hint" id="hint-gir"></div>
     </div>
     <div class="kpi" style="border-left-color:#8b5cf6">
       <div class="label">% Ejecución</div>
       <div class="value" id="kpi-ejec">—</div>
+      <div class="hint" id="hint-ejec"></div>
     </div>
   </div>
 
@@ -58,9 +62,26 @@
     </div>
   </div>
 
-  <div class="card">
-    <h2>Sectores: presupuesto vs ejecución</h2>
-    <canvas id="chart-sector"></canvas>
+  <div class="grid-2">
+    <div class="card">
+      <h2>Funciones con menor % de ejecución</h2>
+      <canvas id="chart-menor"></canvas>
+    </div>
+    <div class="card">
+      <h2>Sectores: presupuesto vs ejecución (Top 10)</h2>
+      <canvas id="chart-sector"></canvas>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <h2>Detalle por función</h2>
+      <div class="tabla" id="tabla-funcion"></div>
+    </div>
+    <div class="card">
+      <h2>Detalle por sector</h2>
+      <div class="tabla" id="tabla-sector"></div>
+    </div>
   </div>
 
   <script src="app.js"></script>

@@ -1,107 +1,110 @@
-from pathlib import Path
+"""Diagnóstico (opcional): revisa el CSV original antes de procesarlo.
+
+Lee el archivo por partes (chunks) y muestra: total de filas, nulos,
+sumas de montos por año, duplicados y valores únicos de algunas columnas.
+"""
 from collections import defaultdict
+
 import pandas as pd
 
-RUTA_DATASET = Path("data/raw/comparativo_gastos_2022_2026.csv")
-CHUNK_SIZE = 200_000
+from config import CHUNK_SIZE, RUTA_ORIGINAL
 
-def diagnosticar_dataset(ruta:Path=RUTA_DATASET, chunk_size: int = CHUNK_SIZE) -> pd.DataFrame:
-    """Carga el CSV completo y hace un diagnostico básico."""
+COLS_CATEGORICAS = [
+    "NIVEL_GOBIERNO_NOMBRE",
+    "TIPO_TRANSACCION",
+    "CATEGORIA_GASTO_NOMBRE",
+    "TIPO_RECURSO_NOMBRE",
+]
+PREFIJOS_MONTOS = ("PIA_", "PIM_", "DEVENGADO_", "GIRADO_", "CERTIFICADO_", "COMPROMETIDO_")
+
+
+def diagnosticar_dataset(ruta=RUTA_ORIGINAL, chunk_size=CHUNK_SIZE) -> dict:
+    """Recorre el CSV completo y devuelve un resumen del diagnóstico."""
     print(f"Diagnosticando: {ruta}")
-    print(f"chunck_size = {chunk_size:,} filas\n")
+    print(f"chunk_size = {chunk_size:,} filas\n")
 
     total_filas = 0
-    nulos_acum = None
-    sumas_montos = None
     tipos = None
-    dups_intra_chunk = 0
+    dups_clave = 0
+    dups_exactos = 0
+    # Resultados de cada chunk; al final se suman todos
+    nulos_chunks = []
+    vacios_chunks = []
+    montos_chunks = []
     valores_unicos = defaultdict(set)
 
-    # Columnas de dimensión de baja cardinalidad que se quiere inspeccionar
-    cols_categoricas = [
-        "NIVEL_GOBIERNO_NOMBRE",
-        "TIPO_TRANSACCION",
-        "CATEGORIA_GASTO_NOMBRE",
-        "TIPO_RECURSO_NOMBRE",
-    ]
-
-    lector = pd.read_csv(
-        ruta,
-        encoding="utf-8",
-        low_memory=False,
-        chunksize=chunk_size,
-    )
+    lector = pd.read_csv(ruta, encoding="utf-8", low_memory=False, chunksize=chunk_size)
 
     for i, chunk in enumerate(lector, start=1):
         total_filas += len(chunk)
 
-        #Tipos: Solo del primer chunk
+        # Los tipos de datos se toman solo del primer chunk
         if tipos is None:
             tipos = chunk.dtypes
 
-        #Nulos acumulados
-        if nulos_acum is None:
-            nulos_acum = chunk.isnull().sum()
-        else:
-            nulos_acum += chunk.isnull().sum()
+        nulos_chunks.append(chunk.isnull().sum())
 
-        #Suma de columnas de montos(solo las que empiezan con PIA/PIM_/etc.)
-        cols_montos = [c for c in chunk.columns if any(
-            c.startswith(p) for p in ("PIA_", "PIM_", "DEVENGADO_", "GIRADO_",
-                                      "CERTIFICADO_", "COMPROMETIDO_")
-        )]
+        # Textos con solo espacios: no cuentan como nulos, pero están vacíos
+        cols_texto = [c for c in chunk.columns if c.endswith("_NOMBRE")]
+        textos = chunk[cols_texto].astype(str)
+        vacios_chunks.append((textos.apply(lambda col: col.str.strip()) == "").sum())
 
-        if sumas_montos is None:
-            sumas_montos = chunk[cols_montos].sum(numeric_only=True)
-        else:
-            sumas_montos += chunk[cols_montos].sum(numeric_only=True)
+        cols_montos = [c for c in chunk.columns if c.startswith(PREFIJOS_MONTOS)]
+        montos_chunks.append(chunk[cols_montos].sum())
 
-        #Duplicados intra-chunk
-        if "KEY_VALUE" in chunk.columns:
-            dups_intra_chunk += chunk["KEY_VALUE"].duplicated().sum()
+        # Misma KEY_VALUE en varias filas vs. filas idénticas en todas sus columnas
+        dups_clave += chunk["KEY_VALUE"].duplicated().sum()
+        dups_exactos += chunk.duplicated().sum()
 
-        # Valores únicos (solo categóricas de baja cardinalidad)
-        for col in cols_categoricas:
-            if col in chunk.columns:
-                valores_unicos[col].update(chunk[col].dropna().unique())
+        for col in COLS_CATEGORICAS:
+            valores_unicos[col].update(chunk[col].dropna().unique())
 
         if i % 5 == 0:
             print(f"chunk {i:>4} | filas acumuladas: {total_filas:,}")
 
-    #=====REPORTE======
+    # Sumar los resultados de todos los chunks (columna por columna)
+    nulos = pd.concat(nulos_chunks, axis=1).sum(axis=1)
+    vacios = pd.concat(vacios_chunks, axis=1).sum(axis=1)
+    sumas_montos = pd.concat(montos_chunks, axis=1).sum(axis=1)
 
+    # ===== REPORTE =====
     print("\n" + "=" * 60)
     print(f"TOTAL FILAS: {total_filas:,}")
     print(f"TOTAL COLUMNAS: {len(tipos)}")
     print("=" * 60)
 
-    print(f"\n KEY_VALUE duplicado intra-chunk: {dups_intra_chunk:,}")
+    print(f"\nKEY_VALUE repetida (dentro de cada chunk): {dups_clave:,}")
+    print(f"Filas idénticas en todas las columnas:     {dups_exactos:,}")
+    print("  -> En la limpieza solo se eliminan las filas idénticas.")
 
-    nulos_con_datos = nulos_acum[nulos_acum > 0].sort_values(ascending=False)
-    if len(nulos_con_datos) == 0:
-        print("\n No hay valores nulos en ninguna columna.")
-    else:
-        print(f"\n Columnas con nulos ({len(nulos_con_datos)}):")
-        print(nulos_con_datos.to_string())
+    print("\nNulos por columna:")
+    print(nulos[nulos > 0].to_string() if nulos.sum() > 0 else "  ninguno")
 
-    print("\n Suma por columna de montos (años con datos reales se ven aquí):")
+    print("\nTextos vacíos (solo espacios) por columna:")
+    print(vacios[vacios > 0].to_string() if vacios.sum() > 0 else "  ninguno")
+
+    print("\nSuma por columna de montos:")
     print(sumas_montos.sort_index().to_string())
 
-    print("\n Valores únicos en categóricas clave:")
+    print("\nValores únicos en categóricas clave:")
     for col, vals in valores_unicos.items():
         muestra = sorted(vals)[:8]
-        print(f"  {col}: {len(vals)} únicos → {muestra}{'...' if len(vals) > 8 else ''}")
+        print(f"  {col}: {len(vals)} únicos -> {muestra}{'...' if len(vals) > 8 else ''}")
 
-    print("\n Tipos de datos (primer chunk):")
+    print("\nTipos de datos (primer chunk):")
     print(tipos.to_string())
 
     return {
         "total_filas": total_filas,
-        "nulos": nulos_acum,
+        "nulos": nulos,
+        "vacios": vacios,
         "sumas_montos": sumas_montos,
+        "duplicados_clave": dups_clave,
+        "duplicados_exactos": dups_exactos,
         "valores_unicos": dict(valores_unicos),
         "tipos": tipos,
     }
+
 
 if __name__ == "__main__":
     diagnosticar_dataset()

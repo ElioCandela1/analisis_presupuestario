@@ -1,3 +1,11 @@
+# Archivos que Python genera solo
+__pycache__/
+*.pyc
+
+# Entorno virtual
+.venv/
+
+# Datos grandes (no se suben a git)
 data/raw/comparativo_gastos_2022_2026.csv
 data/raw/comparativo_gastos_2023_2025.csv
 data/processed/gastos_2023_2025_limpios.csv
