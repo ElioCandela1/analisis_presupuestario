@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gasto Público del Perú · 2023–2025</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    
+</head>
+<body>
+  <h1><i class="fa-solid fa-money-bill-trend-up" style="color: #10b981;"></i> Gasto Público del Perú</h1>
+  <p class="subtitle">Comparativo presupuesto vs ejecución · 2023–2025</p>
+
+  <div id="error" class="error"></div>
+
+  <div class="slicer">
+    <strong>Año:</strong>
+    <button data-anio="2023" class="active">2023</button>
+    <button data-anio="2024">2024</button>
+    <button data-anio="2025">2025</button>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi">
+      <div class="label">Presupuesto (PIM)</div>
+      <div class="value" id="kpi-pim">—</div>
+    </div>
+    <div class="kpi" style="border-left-color:#10b981">
+      <div class="label">Devengado</div>
+      <div class="value" id="kpi-dev">—</div>
+    </div>
+    <div class="kpi" style="border-left-color:#f59e0b">
+      <div class="label">Girado</div>
+      <div class="value" id="kpi-gir">—</div>
+    </div>
+    <div class="kpi" style="border-left-color:#8b5cf6">
+      <div class="label">% Ejecución</div>
+      <div class="value" id="kpi-ejec">—</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:20px">
+    <h2>Evolución anual: PIM vs Devengado vs Girado</h2>
+    <canvas id="chart-anual"></canvas>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <h2>Gasto por función (Top 10)</h2>
+      <canvas id="chart-funcion"></canvas>
+    </div>
+    <div class="card">
+      <h2>Gasto por nivel de gobierno</h2>
+      <canvas id="chart-nivel"></canvas>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Sectores: presupuesto vs ejecución</h2>
+    <canvas id="chart-sector"></canvas>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
